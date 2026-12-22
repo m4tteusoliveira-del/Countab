@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{--ease:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.32,.5,1);color-scheme:light dark;
 --bg:light-dark(#eef3fa,#070b18);--ink:light-dark(#1b1d24,#eef1f8);--mut:light-dark(#7b8090,#98a1b6);
 --soft:light-dark(#f3f4f7,#182039);--line:light-dark(#e4e6ec,#26304c);--card:light-dark(#ffffff,#121a30);
 --blue:#0a6fc2;--deep:#082a6e;--blue2:light-dark(#0a6fc2,#6fb6ff);--dark:light-dark(#1b1d24,#f2f4fa);--onDark:light-dark(#ffffff,#111522);
@@ -128,7 +128,7 @@ td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .fatrow{display:grid;grid-template-columns:minmax(0,5.5em) minmax(0,1fr) minmax(0,auto);gap:8px;align-items:center;padding:4px 0}
 .fatrow small{color:var(--mut);font-size:13px}
-.modal{position:fixed;inset:0;background:#0009;display:none;place-items:end center;padding:0;z-index:9}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:end center;padding:0;z-index:9;animation:fade .3s var(--ease)}
 .modal.on{display:grid}
 .modal .box{background:var(--bg);border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));width:min(560px,100%);max-height:90vh;overflow:auto}
 .banner{background:var(--soft);padding:10px 14px;font-size:13.5px;margin:6px 0;border-radius:14px;color:var(--mut)}
@@ -156,7 +156,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 #nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:999px;padding:6px 8px;touch-action:none;max-width:560px;margin:0 auto}
 #nav button{z-index:1;padding:6px 2px 8px;min-height:56px}
 #nav button[aria-current=true]::after{display:none}
-#navInd{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:light-dark(#1b1d2414,#ffffff1f);box-shadow:inset 0 1px 0 light-dark(#ffffff,#ffffff26);transition:left .35s cubic-bezier(.3,1.4,.5,1),width .35s cubic-bezier(.3,1.4,.5,1)}
+#navInd{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:light-dark(#1b1d2414,#ffffff1f);box-shadow:inset 0 1px 0 light-dark(#ffffff,#ffffff26);transition:left .35s var(--spring),width .35s var(--spring)}
 #nav.drag #navInd{transition:none;transform:scale(1.06)}
 .snack{bottom:calc(92px + env(safe-area-inset-bottom))}
 /* seletor de período */
@@ -165,9 +165,23 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .mgrid .chip{border-radius:14px}
 /* folhas que sobem e descem com o dedo */
 .modal{background:#0005}
-.modal .box{border-radius:38px 38px 0 0;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
-.modal.on .box{animation:up .32s cubic-bezier(.2,.9,.3,1)}
+.modal .box{border-radius:38px 38px 0 0;transition:transform .3s var(--ease)}
+.modal.on .box{animation:up .32s var(--ease)}
 @keyframes up{from{transform:translateY(100%)}}
+@keyframes fade{from{background:#0000}}
+.modal.saindo{animation:fadeout .28s var(--ease) forwards}.modal.saindo .box{transform:translateY(100%)!important;transition:transform .28s var(--ease)}
+@keyframes fadeout{to{background:#0000}}
+/* toque com resposta, como no iOS */
+.btn,.chip,.perbtn,.seg button,#nav button,.ov,.mic,.col{transition:transform .18s var(--ease),opacity .18s}
+.btn:active,.chip:active,.perbtn:active,.ov:active,.mic:active{transform:scale(.96);opacity:.85}
+#nav button:active{transform:scale(.92)}
+/* troca de aba com entrada suave */
+section:not([hidden]){animation:entra .32s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+/* título pequeno que aparece ao rolar (título grande do iOS) */
+#mini{position:fixed;top:0;left:0;right:0;z-index:4;text-align:center;font:600 16px Poppins,sans-serif;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s var(--ease);border-radius:0;border-width:0 0 1px}
+#mini.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){section:not([hidden]),.modal,.modal.on .box{animation:none}#mini,.btn,.chip{transition:none}}
 .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 12px;cursor:grab}
 .box.drag{transition:none}
 /* seções recolhidas */
@@ -180,7 +194,7 @@ details.fold[open]>summary{margin-bottom:10px}
 .seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:light-dark(#1b1d240f,#ffffff12);border-radius:16px;padding:4px;min-height:48px}
 .seg button{position:relative;z-index:1;background:none;border:0;border-radius:12px;color:var(--mut);font:500 14.5px Poppins,sans-serif;min-height:40px;padding:4px 6px}
 .seg button[aria-pressed=true]{color:var(--ink);font-weight:600}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n));border-radius:12px;background:light-dark(#fff,#ffffff26);box-shadow:0 2px 8px light-dark(#1b2a4a26,#0006);transform:translateX(calc(var(--i)*100%));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n));border-radius:12px;background:light-dark(#fff,#ffffff26);box-shadow:0 2px 8px light-dark(#1b2a4a26,#0006);transform:translateX(calc(var(--i)*100%));transition:transform .35s var(--spring)}
 .hero{touch-action:pan-y}
 @media(prefers-reduced-motion:reduce){#navInd,.seg i,.modal .box,details.fold>summary::after{transition:none}.modal.on .box{animation:none}}
 .backb{width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none}
@@ -212,6 +226,7 @@ details.fold[open]>summary{margin-bottom:10px}
   <div class="logo">Ponto das Embalagens</div>
 </div></div>
 
+<div id="mini" class="glass-effect" aria-hidden="true"></div>
 <div class="top">
   <button class="backb" id="voltar" hidden aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div><h1 id="ola">Olá!</h1><p id="olaSub">Ponto das Embalagens</p></div>
@@ -430,7 +445,7 @@ const LK='pde-docs-v1';
 let q=Promise.resolve();
 let U=null,last=null;
 function grupo(label,fn){U={label,orig:new Map()};try{fn()}finally{const g=U;U=null;if(g.orig.size){last=g;snack(label)}}}
-function snack(t){$('snackT').textContent=t;$('snack').hidden=false;$('desf2').hidden=false;clearTimeout(snack.t);snack.t=setTimeout(()=>$('snack').hidden=true,9000)}
+function snack(t){vib();$('snackT').textContent=t;$('snack').hidden=false;$('desf2').hidden=false;clearTimeout(snack.t);snack.t=setTimeout(()=>$('snack').hidden=true,9000)}
 function desfazer(){
   if(!last)return;const g=last;last=null;
   for(const[id,v]of g.orig)put(id,v);
@@ -541,13 +556,16 @@ function ask(msg,ok='Confirmar'){
   });
 }
 const TABS={caixa:['caixa'],ano:['ano'],pedidos:['pedidos'],preco:['preco'],mais:['fat','backup']};
+const vib=()=>{try{navigator.vibrate?.(8)}catch(e){}};
+const NOMES={caixa:'Caixa',ano:'Ano',pedidos:'Boletos',preco:'Preço',mais:'Mais'};
 function go(t,push=true){
+  if(t!==S.tab)vib();
   if(!TABS[t])t='caixa';
   if(push&&S.tab!==t)S.hist.push(S.tab);
   S.tab=t;for(const b of $('nav').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.t===t);window.navPos?.();
   const vis=TABS[t];for(const s of ['caixa','ano','pedidos','preco','fat','backup'])$('t-'+s).hidden=!vis.includes(s);
   if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
-  scrollTo(0,0);render();
+  scrollTo(0,0);$('mini').textContent=NOMES[t]||'';render();
 }
 function setVoltar(){$('voltar').hidden=!(S.tab!=='caixa'||$('busca').value)}
 $('voltar').onclick=()=>{
@@ -557,18 +575,19 @@ $('voltar').onclick=()=>{
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS[h]&&h!==S.tab)go(h)});
 $('desfazer').onclick=desfazer;
+addEventListener('scroll',()=>$('mini').classList.toggle('on',scrollY>70),{passive:true});
 /* folhas: abrir, fechar, arrastar para baixo */
 function abrir(m){m.classList.add('on')}
-function fechar(m){const b=m.querySelector('.box');b.style.transform='';m.classList.remove('on')}
+function fechar(m){if(!m.classList.contains('on')||m.classList.contains('saindo'))return;const b=m.querySelector('.box');m.classList.add('saindo');const fim=()=>{m.classList.remove('on','saindo');b.style.transform=''};matchMedia('(prefers-reduced-motion: reduce)').matches?fim():setTimeout(fim,280)}
 function rAnoSheet(){$('anos').innerHTML=anos().map(a=>'<button class="chip" data-a="'+a+'" aria-pressed="'+(a===S.ano)+'">'+a+'</button>').join('')+'<button class="chip" data-a="novo">+ Ano</button>'}
 $('perBtn').onclick=()=>{render();abrir($('perSheet'))};
 $('anoBtn').onclick=()=>{rAnoSheet();$('meses').innerHTML=MES.map((m,i)=>'<button class="chip" data-m="'+i+'" aria-pressed="false">'+m+'</button>').join('');abrir($('perSheet'))};
 for(const m of [$('modal'),$('perSheet')]){
   m.addEventListener('click',e=>{if(e.target===m)fechar(m)});
-  const b=m.querySelector('.box');let y0=null,dy=0;
-  b.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab')&&b.scrollTop>0)return;if(e.target.closest('input,select,textarea,button'))return;y0=e.clientY;dy=0;b.classList.add('drag');b.setPointerCapture(e.pointerId)});
-  b.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);b.style.transform='translateY('+dy+'px)'});
-  const solta=()=>{if(y0==null)return;y0=null;b.classList.remove('drag');if(dy>90)fechar(m);else b.style.transform=''};
+  const b=m.querySelector('.box');let y0=null,dy=0,t0=0;
+  b.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab')&&b.scrollTop>0)return;if(e.target.closest('input,select,textarea,button'))return;y0=e.clientY;t0=performance.now();dy=0;b.classList.add('drag');b.setPointerCapture(e.pointerId)});
+  b.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;dy=d>0?d:-Math.sqrt(-d)*2;b.style.transform='translateY('+dy+'px)'});
+  const solta=()=>{if(y0==null)return;y0=null;b.classList.remove('drag');const vel=dy/Math.max(1,performance.now()-t0);if(dy>110||(dy>30&&vel>.6))fechar(m);else b.style.transform=''};
   b.addEventListener('pointerup',solta);b.addEventListener('pointercancel',solta);
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of document.querySelectorAll('.modal.on'))fechar(m)});
@@ -599,7 +618,7 @@ function seg(id){
   w.innerHTML='<i></i>'+ops.map(o=>'<button type="button" data-v="'+esc(o.value)+'">'+esc(o.textContent.replace(' do caixa',''))+'</button>').join('');
   sel.hidden=true;sel.after(w);
   const sync=()=>{const i=Math.max(0,ops.findIndex(o=>o.value===sel.value));w.style.setProperty('--i',i);[...w.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
-  w.onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.value=b.dataset.v;for(const x of['input','change'])sel.dispatchEvent(new Event(x,{bubbles:true}));sync()};
+  w.onclick=e=>{const b=e.target.closest('button');if(!b)return;vib();sel.value=b.dataset.v;for(const x of['input','change'])sel.dispatchEvent(new Event(x,{bubbles:true}));sync()};
   sel.addEventListener('change',sync);sync();
 }
 seg('mTipo');seg('pPag');
