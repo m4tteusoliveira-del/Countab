@@ -136,7 +136,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Squircles: cantos contínuos (superelipse) onde o navegador suporta; nos outros, cantos arredondados comuns */
 .ov i{border-radius:22.37%}
 @supports (corner-shape:squircle){
- .zone,.ov,.ov i,.day,.kpi,.chip,.btn,.hero,input,select,textarea,.seg,.seg i,.seg button,#nav,#navInd,.modal .box,.snack,.perbtn,.alert,.pend,.prog,.tag,.mgrid .chip{corner-shape:squircle}
+ .zone,.ov,.ov i,.day,.kpi,.chip,.btn,.hero,input,select,textarea,.seg,.seg i,.seg button,.snack,.perbtn,.alert,.pend,.prog,.tag,.mgrid .chip{corner-shape:squircle}
  .zone,.day{border-radius:32px}.hero{border-radius:36px}.kpi,.ov,.perbtn,.btn,input,select,textarea{border-radius:24px}.ov i{border-radius:22.37%}
 }
 /* Liquid Glass. No app nativo (Expo) isto vira:
@@ -153,10 +153,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .snack{color:var(--ink)}
 @media (prefers-reduced-transparency:reduce){.glass-effect,.zone,.ov,.day,.kpi,.chip,.snack,#nav,.modal .box{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* menu flutuante com seletor que desliza */
-#nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:30px;padding:6px;touch-action:none;max-width:560px;margin:0 auto}
+#nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:999px;padding:6px 8px;touch-action:none;max-width:560px;margin:0 auto}
 #nav button{z-index:1;padding:6px 2px 8px;min-height:56px}
 #nav button[aria-current=true]::after{display:none}
-#navInd{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:24px;background:light-dark(#1b1d2414,#ffffff1f);box-shadow:inset 0 1px 0 light-dark(#ffffff,#ffffff26);transition:left .35s cubic-bezier(.3,1.4,.5,1),width .35s cubic-bezier(.3,1.4,.5,1)}
+#navInd{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:light-dark(#1b1d2414,#ffffff1f);box-shadow:inset 0 1px 0 light-dark(#ffffff,#ffffff26);transition:left .35s cubic-bezier(.3,1.4,.5,1),width .35s cubic-bezier(.3,1.4,.5,1)}
 #nav.drag #navInd{transition:none;transform:scale(1.06)}
 .snack{bottom:calc(92px + env(safe-area-inset-bottom))}
 /* seletor de período */
@@ -165,7 +165,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .mgrid .chip{border-radius:14px}
 /* folhas que sobem e descem com o dedo */
 .modal{background:#0005}
-.modal .box{border-radius:30px 30px 0 0;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.modal .box{border-radius:38px 38px 0 0;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
 .modal.on .box{animation:up .32s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(100%)}}
 .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 12px;cursor:grab}
