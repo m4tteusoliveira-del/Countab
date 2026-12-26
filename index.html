@@ -171,6 +171,44 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @keyframes fade{from{background:#0000}}
 .modal.saindo{animation:fadeout .28s var(--ease) forwards}.modal.saindo .box{transform:translateY(100%)!important;transition:transform .28s var(--ease)}
 @keyframes fadeout{to{background:#0000}}
+/* 14 Tempo: durações padronizadas */
+:root{--t1:.16s;--t2:.28s;--t3:.45s}
+/* 3 Stagger: itens entram um depois do outro */
+.stag>*{animation:entra var(--t3) var(--ease) both}.stag>*:nth-child(2){animation-delay:0.04s}.stag>*:nth-child(3){animation-delay:0.09s}.stag>*:nth-child(4){animation-delay:0.14s}.stag>*:nth-child(5){animation-delay:0.18s}.stag>*:nth-child(6){animation-delay:0.22s}.stag>*:nth-child(7){animation-delay:0.27s}.stag>*:nth-child(8){animation-delay:0.32s}.stag>*:nth-child(9){animation-delay:0.36s}.stag>*:nth-child(10){animation-delay:0.40s}
+/* 2 Origem do toque: onda nasce onde o dedo tocou */
+.btn,.chip,.ov,.perbtn{position:relative;overflow:hidden}#nav button{overflow:hidden;border-radius:999px}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);animation:rip .55s var(--ease) forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+/* 4 Comprimir e esticar: o seletor se deforma ao andar */
+.seg.sq i{animation:sq var(--t2) var(--ease)}
+@keyframes sq{50%{transform:translateX(calc(var(--i)*100%)) scale(1.1,.86)}}
+#navInd{transform-origin:center}
+/* 7 Antecipação + 16 Ação secundária: aviso recua antes de subir e o ✓ se desenha */
+.snack.pop{animation:pop .5s var(--spring)}
+@keyframes pop{0%{transform:translate(-50%,6px) scale(.98);opacity:.6}25%{transform:translate(-50%,10px) scale(.97)}100%{transform:translate(-50%,0)}}
+.snack .ok{flex:none;width:22px;height:22px}.snack .ok path{stroke-dasharray:24;stroke-dashoffset:24;animation:traco .45s .12s var(--ease) forwards}
+@keyframes traco{to{stroke-dashoffset:0}}
+.mic:active{transform:scale(.88)}
+/* 8 Lei de Fitts: alvos de toque maiores */
+.btn.ghost,.btn.del{min-height:44px;min-width:44px}
+/* 11 Continuidade: o cartão do mês se transforma em vez de piscar */
+.hero{view-transition-name:hero}
+::view-transition-group(hero){animation-duration:var(--t2);animation-timing-function:var(--ease)}
+/* 13 Von Restorff: o que pede atenção se destaca */
+.hero.baixo{background:#a4262c}
+.alert.r{animation:chama .9s var(--ease) 2}
+@keyframes chama{50%{transform:scale(1.015);box-shadow:0 0 0 6px light-dark(#e5383b22,#ff7a7c22)}}
+/* 17 Volume: camadas com profundidade */
+.hero{box-shadow:0 1px 2px #0003,0 14px 30px -10px #0b4fa380}
+.hero.baixo{box-shadow:0 1px 2px #0003,0 14px 30px -10px #a4262c80}
+#nav{box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff2b),0 10px 30px -6px light-dark(#1b2a4a40,#000a),0 2px 6px light-dark(#1b2a4a1a,#0006)}
+.modal .box{box-shadow:0 -12px 40px #0003}
+/* 1 Exagero + 12 Arcos + 19 Pico e fim: comemoração ao bater a meta */
+.confete{position:fixed;width:10px;height:14px;border-radius:3px;z-index:30;pointer-events:none;offset-rotate:auto}
+.festa{position:fixed;left:50%;top:38%;width:max-content;max-width:90vw;transform:translate(-50%,-50%);z-index:31;background:var(--ok);color:#fff;font:700 22px Poppins,sans-serif;padding:16px 26px;border-radius:24px;box-shadow:0 20px 40px -10px #11865a99;animation:festa 2.2s var(--spring) forwards;pointer-events:none;text-align:center}
+.festa small{display:block;font:500 14px Poppins,sans-serif;opacity:.9}
+@keyframes festa{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{transform:translate(-50%,-50%) scale(1.12);opacity:1}25%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.stag>*,.rip,.seg.sq i,.snack.pop,.snack .ok path,.alert.r,.festa{animation:none}.snack .ok path{stroke-dashoffset:0}.confete{display:none}}
 /* toque com resposta, como no iOS */
 .btn,.chip,.perbtn,.seg button,#nav button,.ov,.mic,.col{transition:transform .18s var(--ease),opacity .18s}
 .btn:active,.chip:active,.perbtn:active,.ov:active,.mic:active{transform:scale(.96);opacity:.85}
@@ -239,7 +277,7 @@ details.fold[open]>summary{margin-bottom:10px}
   <button data-t="preco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>Preço</button>
   <button data-t="mais"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>
 </nav>
-<div class="snack" id="snack" hidden role="status"><span id="snackT"></span><button id="desfazer">Desfazer</button></div>
+<div class="snack" id="snack" hidden role="status"><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span id="snackT"></span><button id="desfazer">Desfazer</button></div>
 
 <main>
 <div id="status" class="banner">Carregando seus dados…</div>
@@ -445,7 +483,7 @@ const LK='pde-docs-v1';
 let q=Promise.resolve();
 let U=null,last=null;
 function grupo(label,fn){U={label,orig:new Map()};try{fn()}finally{const g=U;U=null;if(g.orig.size){last=g;snack(label)}}}
-function snack(t){vib();$('snackT').textContent=t;$('snack').hidden=false;$('desf2').hidden=false;clearTimeout(snack.t);snack.t=setTimeout(()=>$('snack').hidden=true,9000)}
+function snack(t){vib();$('snackT').textContent=t;const sn=$('snack');sn.hidden=false;sn.classList.remove('pop');const ok=sn.querySelector('.ok');ok.replaceWith(ok.cloneNode(true));void sn.offsetWidth;sn.classList.add('pop');$('desf2').hidden=false;clearTimeout(snack.t);snack.t=setTimeout(()=>$('snack').hidden=true,9000)}
 function desfazer(){
   if(!last)return;const g=last;last=null;
   for(const[id,v]of g.orig)put(id,v);
@@ -556,6 +594,22 @@ function ask(msg,ok='Confirmar'){
   });
 }
 const TABS={caixa:['caixa'],ano:['ano'],pedidos:['pedidos'],preco:['preco'],mais:['fat','backup']};
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stagAll(){for(const id of ['lista','kpis','pLista','anoKpis','venc']){const el=$(id);if(!el)continue;el.classList.remove('stag');void el.offsetWidth;el.classList.add('stag');clearTimeout(el._st);el._st=setTimeout(()=>el.classList.remove('stag'),900)}}
+function mudaMes(fn){const run=()=>{fn();render();stagAll()};if(document.startViewTransition&&!RM())document.startViewTransition(run);else run()}
+/* 2 origem do toque */
+addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.chip,.ov,.perbtn,#nav button');if(!el||RM())return;const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';sp.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';el.append(sp);setTimeout(()=>sp.remove(),600)},{passive:true});
+/* 1 exagero: número do saldo conta até o valor novo */
+function conta(el,de,ate){if(RM()||de===ate)return;const t0=performance.now(),D=520;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=brl(de+(ate-de)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* 12 arcos + 19 pico e fim: confete em parábola ao bater a meta */
+function festa(valor){
+  try{navigator.vibrate?.([12,60,12,60,30])}catch(e){}
+  const f=document.createElement('div');f.className='festa';f.innerHTML='Meta batida!<small></small>';f.querySelector('small').textContent=brl(valor)+' vendidos no mês';document.body.append(f);setTimeout(()=>f.remove(),2300);
+  if(RM())return;const cores=['#0b4fa3','#11865a','#f5a524','#e5383b','#6fb6ff'],cx=innerWidth/2,cy=innerHeight*.38;
+  for(let i=0;i<34;i++){const c=document.createElement('i');c.className='confete';c.style.background=cores[i%5];c.style.left=cx+'px';c.style.top=cy+'px';document.body.append(c);
+    const ang=(Math.random()*140+20)*Math.PI/180,v=220+Math.random()*260,dx=Math.cos(ang)*v*(Math.random()<.5?-1:1),up=-Math.sin(ang)*v,dur=1300+Math.random()*700;
+    c.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+dx*.55+'px,'+(up*.9)+'px) rotate(220deg)',offset:.4},{transform:'translate('+dx+'px,'+(innerHeight*.7)+'px) rotate(640deg)',opacity:0}],{duration:dur,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove()}
+}
 const vib=()=>{try{navigator.vibrate?.(8)}catch(e){}};
 const NOMES={caixa:'Caixa',ano:'Ano',pedidos:'Boletos',preco:'Preço',mais:'Mais'};
 function go(t,push=true){
@@ -565,7 +619,7 @@ function go(t,push=true){
   S.tab=t;for(const b of $('nav').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.t===t);window.navPos?.();
   const vis=TABS[t];for(const s of ['caixa','ano','pedidos','preco','fat','backup'])$('t-'+s).hidden=!vis.includes(s);
   if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
-  scrollTo(0,0);$('mini').textContent=NOMES[t]||'';render();
+  scrollTo(0,0);$('mini').textContent=NOMES[t]||'';render();stagAll();
 }
 function setVoltar(){$('voltar').hidden=!(S.tab!=='caixa'||$('busca').value)}
 $('voltar').onclick=()=>{
@@ -578,14 +632,14 @@ $('desfazer').onclick=desfazer;
 addEventListener('scroll',()=>$('mini').classList.toggle('on',scrollY>70),{passive:true});
 /* folhas: abrir, fechar, arrastar para baixo */
 function abrir(m){m.classList.add('on')}
-function fechar(m){if(!m.classList.contains('on')||m.classList.contains('saindo'))return;const b=m.querySelector('.box');m.classList.add('saindo');const fim=()=>{m.classList.remove('on','saindo');b.style.transform=''};matchMedia('(prefers-reduced-motion: reduce)').matches?fim():setTimeout(fim,280)}
+function fechar(m){if(!m.classList.contains('on')||m.classList.contains('saindo'))return;const b=m.querySelector('.box');m.classList.add('saindo');const fim=()=>{m.classList.remove('on','saindo');b.style.transform=''};matchMedia('(prefers-reduced-motion: reduce)').matches?fim():m._t=setTimeout(fim,280)}
 function rAnoSheet(){$('anos').innerHTML=anos().map(a=>'<button class="chip" data-a="'+a+'" aria-pressed="'+(a===S.ano)+'">'+a+'</button>').join('')+'<button class="chip" data-a="novo">+ Ano</button>'}
 $('perBtn').onclick=()=>{render();abrir($('perSheet'))};
 $('anoBtn').onclick=()=>{rAnoSheet();$('meses').innerHTML=MES.map((m,i)=>'<button class="chip" data-m="'+i+'" aria-pressed="false">'+m+'</button>').join('');abrir($('perSheet'))};
 for(const m of [$('modal'),$('perSheet')]){
   m.addEventListener('click',e=>{if(e.target===m)fechar(m)});
   const b=m.querySelector('.box');let y0=null,dy=0,t0=0;
-  b.addEventListener('pointerdown',e=>{if(!e.target.closest('.grab')&&b.scrollTop>0)return;if(e.target.closest('input,select,textarea,button'))return;y0=e.clientY;t0=performance.now();dy=0;b.classList.add('drag');b.setPointerCapture(e.pointerId)});
+  b.addEventListener('pointerdown',e=>{if(m.classList.contains('saindo')){clearTimeout(m._t);m.classList.remove('saindo')}if(!e.target.closest('.grab')&&b.scrollTop>0)return;if(e.target.closest('input,select,textarea,button'))return;y0=e.clientY;t0=performance.now();dy=0;b.classList.add('drag');b.setPointerCapture(e.pointerId)});
   b.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;dy=d>0?d:-Math.sqrt(-d)*2;b.style.transform='translateY('+dy+'px)'});
   const solta=()=>{if(y0==null)return;y0=null;b.classList.remove('drag');const vel=dy/Math.max(1,performance.now()-t0);if(dy>110||(dy>30&&vel>.6))fechar(m);else b.style.transform=''};
   b.addEventListener('pointerup',solta);b.addEventListener('pointercancel',solta);
@@ -599,8 +653,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of document.query
  const sob=x=>[...nav.querySelectorAll('button')].find(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<=r.right});
  nav.addEventListener('pointerdown',e=>{ativo=true;moveu=false;x0=e.clientX;alvo=sob(e.clientX)});
  nav.addEventListener('pointermove',e=>{if(!ativo)return;if(Math.abs(e.clientX-x0)>8){moveu=true;nav.classList.add('drag');nav.setPointerCapture(e.pointerId)}
-   if(moveu){const b=sob(e.clientX);if(b){alvo=b;const r=nav.getBoundingClientRect();ind.style.width=b.offsetWidth+'px';ind.style.left=Math.min(Math.max(e.clientX-r.left-b.offsetWidth/2,6),nav.clientWidth-b.offsetWidth-6)+'px'}}});
- const fim=()=>{if(!ativo)return;ativo=false;nav.classList.remove('drag');if(moveu&&alvo)go(alvo.dataset.t);else navPos()};
+   if(moveu){const b=sob(e.clientX);if(b){alvo=b;const r=nav.getBoundingClientRect();ind.style.width=b.offsetWidth+'px';ind.style.transform='scaleX('+Math.min(1.25,1+Math.abs(e.clientX-(nav._lx??e.clientX))/30)+') scaleY(.94)';nav._lx=e.clientX;ind.style.left=Math.min(Math.max(e.clientX-r.left-b.offsetWidth/2,6),nav.clientWidth-b.offsetWidth-6)+'px'}}});
+ const fim=()=>{if(!ativo)return;ativo=false;nav._lx=null;ind.style.transform='';nav.classList.remove('drag');if(moveu&&alvo)go(alvo.dataset.t);else navPos()};
  nav.addEventListener('pointerup',fim);nav.addEventListener('pointercancel',fim);
  nav.addEventListener('click',e=>{if(moveu){e.stopImmediatePropagation();moveu=false}},true);
  addEventListener('resize',()=>navPos());
@@ -609,7 +663,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of document.query
 {let x0=null,y0=0;const h=$('hero');
  h.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
  h.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx))return;
-   let m=S.mes+(dx<0?1:-1),a=S.ano;if(m>11){m=0;a++}if(m<0){m=11;a--}S.mes=m;S.ano=a;render()});
+   let m=S.mes+(dx<0?1:-1),a=S.ano;if(m>11){m=0;a++}if(m<0){m=11;a--}mudaMes(()=>{S.mes=m;S.ano=a})});
 }
 /* botões deslizantes no lugar de listas de escolha */
 function seg(id){
@@ -617,7 +671,7 @@ function seg(id){
   const ops=[...sel.options];w.style.setProperty('--n',ops.length);
   w.innerHTML='<i></i>'+ops.map(o=>'<button type="button" data-v="'+esc(o.value)+'">'+esc(o.textContent.replace(' do caixa',''))+'</button>').join('');
   sel.hidden=true;sel.after(w);
-  const sync=()=>{const i=Math.max(0,ops.findIndex(o=>o.value===sel.value));w.style.setProperty('--i',i);[...w.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+  const sync=()=>{const i=Math.max(0,ops.findIndex(o=>o.value===sel.value));if(w.style.getPropertyValue('--i')!==''&&+w.style.getPropertyValue('--i')!==i){w.classList.remove('sq');void w.offsetWidth;w.classList.add('sq')}w.style.setProperty('--i',i);[...w.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
   w.onclick=e=>{const b=e.target.closest('button');if(!b)return;vib();sel.value=b.dataset.v;for(const x of['input','change'])sel.dispatchEvent(new Event(x,{bubbles:true}));sync()};
   sel.addEventListener('change',sync);sync();
 }
@@ -649,6 +703,7 @@ function rCaixa(){
   $('hero').innerHTML='<span class="pill">‹ deslize para trocar o mês ›</span>'
     +'<div class="glass"><div><span>Saldo do mês</span><b>'+brl(s)+'</b></div><small>Entrou '+brl(v)+'<br>Saiu '+brl(sai)+'</small></div>'
     +'<div class="spark" aria-label="Vendas por dia do mês">'+vd.map((x,i)=>'<i class="'+(pre+'-'+pad(i+1)===hj?'h':'')+'" style="height:'+(x/mxd*100)+'%" title="Dia '+(i+1)+': '+brl(x)+'"></i>').join('')+'</div>';
+  {const el=$('hero').querySelector('.glass b');$('hero').classList.toggle('baixo',s<0);if(S.lsK===pre&&S.ls!==undefined)conta(el,S.ls,s);S.ls=s;S.lsK=pre}
   {const dh=(S.docs.get('d'+hj)?.itens||[]);const vh=dh.filter(x=>x.tipo==='venda').reduce((a,x)=>a+x.valor,0),sh=dh.filter(x=>x.tipo!=='venda').reduce((a,x)=>a+x.valor,0);
    $('olaSub').textContent=dh.length?'Hoje: '+brl(vh)+' em vendas, '+brl(sh)+' de saídas':'Nada lançado hoje ainda';}
   $('kpis').innerHTML=[['v','Vendas',v,'pos'],['d','Despesas',d,'neg'],['r','Retiradas',r,''],['p','Pedidos',p,'']].map(([k,l,x,c])=>'<div class="ov"><i class="'+c+'">'+ICO[k]+'</i><div><span>'+l+'</span><b>'+brl(x)+'</b></div></div>').join('');
@@ -693,7 +748,7 @@ $('anos').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;
   if(b.dataset.a==='novo'){const n=Math.max(...anos())+1;setCfg(c=>{c.anos=[...new Set([...(c.anos||[]),n])]});S.ano=n;S.mes=0}
   else S.ano=+b.dataset.a;render();if(S.tab==='ano')rAnoSheet()};
 $('busca').addEventListener('input',()=>render());
-$('meses').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.mes=+b.dataset.m;fechar($('perSheet'));if(S.tab!=='caixa')go('caixa');else render()}};
+$('meses').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.mes=+b.dataset.m;fechar($('perSheet'));if(S.tab!=='caixa')go('caixa');else mudaMes(()=>{})}};
 $('lista').onclick=async e=>{
   const d=e.target.closest('[data-del]');
   if(d){const[dt,id]=d.dataset.del.split('|');if(await ask('Apagar este lançamento?','Apagar'))grupo('Lançamento apagado',()=>delItem(dt,id));return}
@@ -800,6 +855,7 @@ $('ai').onclick=async()=>{
   const dataP=$('lDate').value||today();const hoje=today();
   const local=msg=>{S.pend=lerLocal(txt,dataP);S.duv=msg;rPend();if(!S.pend.length)toast('Não encontrei valores no texto.')};
   if(!sample){local('Organizado sem o Claude (modo rápido). Confira os valores antes de salvar.');b.disabled=false;b.innerHTML=bh;return}
+  local('Prévia instantânea. O Claude está conferindo…');const tok=S.aiTok=Symbol();
   const prompt=`Você organiza lançamentos financeiros de uma loja de embalagens. Hoje é ${hoje} (${new Date().toLocaleDateString('pt-BR',{weekday:'long'})}). Data padrão dos lançamentos: ${dataP}.
 Texto do dono da loja (pode ter erros de ditado):
 """${txt}"""
@@ -818,9 +874,9 @@ Não invente valores nem itens. Em "duvidas", escreva em português o que não f
   try{
     const r=await sample.json(prompt,{modelTier:'default'});
     const its=(r?.itens||[]).map(x=>({tipo:TIPOS[x.tipo]?x.tipo:'despesa',data:/^\d{4}-\d{2}-\d{2}$/.test(x.data)?x.data:dataP,valor:r2(num(x.valor)),desc:String(x.desc||x.descricao||'').slice(0,120),cat:CATS.includes(x.cat)?x.cat:'Outros',forma:FORMAS[x.forma]?x.forma:'outro',fornecedor:String(x.fornecedor||'').slice(0,80),pagamento:x.pagamento==='boleto'?'boleto':'avista',prazos:Array.isArray(x.prazos)?x.prazos.map(Number).filter(n=>n>=0):[],vencimentos:Array.isArray(x.vencimentos)?x.vencimentos.filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)):[]})).filter(x=>x.valor>0);
-    S.pend=its;S.duv=String(r?.duvidas||'');rPend();
+    if(S.aiTok!==tok)return;S.pend=its;S.duv=String(r?.duvidas||'');rPend();
     if(!its.length)toast('Não encontrei valores no texto. Tente de novo dizendo os valores.');
-  }catch(e){local((e?.code==='rate_limited'?'O Claude está ocupado agora':e?.code==='not_granted'?'O uso do Claude não foi liberado':'O Claude não respondeu')+'. Organizei no modo rápido: confira os valores antes de salvar.')}
+  }catch(e){if(S.aiTok!==tok)return;local((e?.code==='rate_limited'?'O Claude está ocupado agora':e?.code==='not_granted'?'O uso do Claude não foi liberado':'O Claude não respondeu')+'. Organizei no modo rápido: confira os valores antes de salvar.')}
   finally{b.disabled=false;b.innerHTML=bh}
 };
 function rPend(){
@@ -845,7 +901,7 @@ $('pend').addEventListener('click',e=>{
   const rm=e.target.closest('[data-rm]');if(rm){S.pend.splice(+rm.dataset.rm,1);rPend();return}
   if(e.target.id==='salvarP'){
     const ok=S.pend.filter(x=>x.valor>0);
-    grupo(ok.length+' lançamento(s) salvo(s)',()=>{addItens(ok.filter(x=>x.tipo!=='pedido'));ok.filter(x=>x.tipo==='pedido').forEach(addPedido)});
+    S.aiTok=null;grupo(ok.length+' lançamento(s) salvo(s)',()=>{addItens(ok.filter(x=>x.tipo!=='pedido'));ok.filter(x=>x.tipo==='pedido').forEach(addPedido)});
     const n=ok.length;S.pend=[];S.duv='';rPend();$('lTxt').value='';base='';
     const d=ok[0]?.data;if(d){S.ano=+d.slice(0,4);S.mes=+d.slice(5,7)-1}
     render();
@@ -861,6 +917,7 @@ function pe(){
 function diasRest(){const h=new Date();if(h.getFullYear()!==S.ano||h.getMonth()!==S.mes)return null;return new Date(S.ano,S.mes+1,0).getDate()-h.getDate()+1}
 function rMeta(v){
   const key=S.ano+'-'+pad(S.mes+1);const meta=num(cfg().metas?.[key]);const P=pe();const dr=diasRest();
+  S.mp??={};if(meta&&S.mp[key]!==undefined&&S.mp[key]<meta&&v>=meta)festa(v);S.mp[key]=meta?v:undefined;
   const passado=new Date(S.ano,S.mes+1,1)<=new Date();
   let h='<div class="mline"><h3 style="margin:0">Meta de vendas</h3><button class="btn ghost" id="metaBtn">'+(meta?'Mudar meta':'Definir meta')+'</button></div>';
   if(meta){
